@@ -301,7 +301,7 @@ vars_centrer <- c( "agenum", "ageacad", "nbpublis2", "nbpublis2_log", "coauteur"
 # Liste des variables à moyenner par labo/discipline
 vars <- c(vars_centrer, "sexenum", "sexenum_jeunes", "sexenum_vieux", "sexenum_rangA", "sexenum_autre",
           "carrierenum", "carriere_titnum", "carriere_precnum", "couple1",
-          "rangAnum", "rangBnum", "titnum", "precairenum",
+          "rangAnum", "rangBnum", "titnum", "nontitnum",
           "mb_aumoins1projet", "resp_aumoins1projet", "mbresp_aumoins1projet",
           "idfnum", "loinnum",  "un_parent_publicnum", "enfant_moins_6_ansnum",
           "nopubli", "materiel.extensifnum", "materiel.tgirnum", "materiel.infonum",
@@ -615,14 +615,19 @@ a$term_rec <- a$term %>%
         "Matériel expérimental\nde laboratoire" = "materiel.experimentalnum_labo",
         "Matériel informatique" = "materiel.infonum",
         "Matériel informatique" = "materiel.infonum_disc",
-        "Matériel informatique" = "materiel.infonum_labo"
+        "Matériel informatique" = "materiel.infonum_labo",
+        "Proportion de rang A" = "rangAnum_labo",
+        "Proportion de rang A" = "rangAnum_disc",
+        "Proportion de rang B" = "rangBnum_labo",
+        "Proportion de rang B" = "rangBnum_disc",
+        "Proportion de non titulaires" = "nontitnum_labo",
+        "Proportion de non titulaires" = "nontitnum_disc"
     )
 a$group <- case_when(grepl("_labo", a$term) ~ "Laboratoire",
                      grepl("_disc", a$term) ~ "Discipline",
                      TRUE ~ "Individu")
 a <- as.data.frame(a)
 
-## Réordonnancement de a$term_rec
 a$term_rec <- a$term_rec %>%
     fct_relevel(
         "Sexe féminin",
@@ -635,11 +640,8 @@ a$term_rec <- a$term_rec %>%
     )
 
 
-## Réordonnancement de a$group
 a$group <- a$group %>%
-    fct_relevel( "Discipline", "Laboratoire",
-                 "Individu"
-    )
+    fct_relevel("Discipline", "Laboratoire", "Individu")
 a$shape <- ifelse(a$p.value<=0.05, "", "non")
 ggplot(a, aes(x=estimate, y=term_rec, group=group, color=group, shape=group)) +
     geom_pointrange(
