@@ -2050,8 +2050,8 @@ climatRegr$ageAgr <- relevel(climatRegr$ageAgr, ref = "50-54 ans")
 climatRegr$revenuAgr <- as.factor(climatRegr$revenuAgr)
 climatRegr$revenuAgr <- relevel(climatRegr$revenuAgr, ref = "De 4 500 à 5 999 euros par mois")
 
-climatRegr$sitpro2 <- relevel(climatRegr$sitpro, ref = "Maître·sse de conférences")
-climatRegr$sitpro_reduite2 <- relevel(climatRegr$sitpro_reduite, ref = "Maître·sse de conférences")
+climatRegr$sitpro2 <- relevel(climatRegr$sitpro, ref = "Chargé·e de recherche")
+climatRegr$sitpro_reduite2 <- relevel(climatRegr$sitpro_reduite, ref = "Chargé·e de recherche")
 
 climatRegr$discipline_agr <- relevel(climatRegr$discipline_agr, ref = "Physique")
 climatRegr$discipline_agr2 <- relevel(climatRegr$discipline_agr, ref = "Physique")
