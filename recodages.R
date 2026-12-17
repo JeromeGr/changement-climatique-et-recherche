@@ -372,7 +372,8 @@ climat$discipline_detaillee <-
             "14 : Langues et littératures romanes : espagnol, italien, portugais, autres langues romanes",
             "15 : Langues et littératures arabes, chinoises, japonaises, hébraïques, d'autres domaines linguistiques"
         ),
-        "Langue et littérature françaises et régionales"=c(
+        "Langue et littérature anciennes, françaises et régionales"=c(
+            "08 : Langues et littératures anciennes",
             "09 : Langue et littérature françaises",
             "73 : Cultures et langues régionales"
         ),
