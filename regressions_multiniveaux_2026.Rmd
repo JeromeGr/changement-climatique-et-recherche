@@ -325,6 +325,38 @@ climatRegr_r <- group_by(climatRegr_r, unite.labintel) %>%
            across(all_of(vars), ~ mean(.x, na.rm=TRUE) - mean(get(paste0(cur_column(), "_disc")), na.rm=TRUE), .names="{.col}_labodisc"),
            across(all_of(vars), ~ .x - mean(.x, na.rm=TRUE), .names="{.col}_clabo")) %>%
     ungroup()
+# 
+# for(var in vars) {
+#     f <- formula(paste(var, "~ (1 | institut2.labintel) + (1 | unite.labintel)"))
+#     mod <- suppressWarnings(lme4::lmer(f, data=climatRegr_r, na.action=na.exclude))
+#     if(lme4::isSingular(mod)) {
+#         f <- formula(paste(var, "~ (1 | unite.labintel)"))
+#         mod <- suppressWarnings(lme4::lmer(f, data=climatRegr_r, na.action=na.exclude))
+#         if(lme4::isSingular(mod)) {
+#             cat(var, "_labo\n", sep="")
+#         } else {
+#             cat(var, "_labo convergence with single level only\n", sep="")
+#             climatRegr_r[[paste0(var, "_labo")]] <- predict(mod)
+#         }
+#     } else {
+#         climatRegr_r[[paste0(var, "_labo")]] <- predict(mod)
+#     }
+# 
+#     f <- formula(paste(var, "~ (1 | discipline_agr) + (1 | discipline_detaillee)"))
+#     mod <- suppressWarnings(lme4::lmer(f, data=climatRegr_r, na.action=na.exclude))
+#     if(lme4::isSingular(mod)) {
+#         f <- formula(paste(var, "~ (1 | discipline_detaillee)"))
+#         mod <- suppressWarnings(lme4::lmer(f, data=climatRegr_r, na.action=na.exclude))
+#         if(lme4::isSingular(mod)) {
+#             cat(var, "_disc\n", sep="")
+#         } else {
+#             cat(var, "_disc convergence with single level only\n", sep="")
+#             climatRegr_r[[paste0(var, "_disc")]] <- predict(mod)
+#         }
+#     } else {
+#         climatRegr_r[[paste0(var, "_disc")]] <- predict(mod)
+#     }
+# }
 
 # Création des variables centrées par labo et discipline (_c)
 # On rajoute la moyenne de la variable d'origine
