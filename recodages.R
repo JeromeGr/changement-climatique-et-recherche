@@ -2201,6 +2201,11 @@ climatRegr_r <- subset(climatRegr, !sitpro2 %in% c(
   "Ingénieur·e d'études", "Assistant ingénieur·e", "Technicien·ne",
   "Chargé·e d'études/de mission","Adjoint·e technique",
   "Autre"))
+climatRegr_r$sitpro <- droplevels(climatRegr_r$sitpro)
+climatRegr_r$sitpro2 <- droplevels(climatRegr_r$sitpro2)
+climatRegr_r$sitpro_reduite <- droplevels(climatRegr_r$sitpro_reduite)
+climatRegr_r$sitpro_reduite2 <- droplevels(climatRegr_r$sitpro_reduite2)
+
 
 ####################################@
 #Rebus
