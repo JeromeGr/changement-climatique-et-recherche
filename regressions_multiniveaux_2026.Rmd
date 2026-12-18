@@ -602,14 +602,14 @@ ggplot(data=dat_det, aes(x=ScoreEcoloACP, y=dist)) +
 dat_det %>% with(weights::wtd.cor(ScoreEcoloACP, dist, weight=n))
 ```
 
-# Figure 3 : Effet du score écolo en interaction avec le score international de la discipline
+# Figure 3 : Effet du score écolo en interaction avec le score international ou l'âge académique de la discipline
 
 ```{R}
 library(marginaleffects)
-mydf <- avg_predictions(reg2, newdata=reg2$frame, re.form=NA,
-                        variables = list("ScoreEcoloACP"=quantile(climatRegr_r$ScoreEcoloACP, na.rm=T, c(.1, .9)),
-                                         "ScoreInternational_pro4_disc"=quantile(climatRegr_r$ScoreInternational_pro4_disc, na.rm=T, c(.1, .9))))
-mydf %>% as_tibble() %>%
+pred2 <- avg_predictions(reg2, newdata=reg2$frame, re.form=NA,
+                         variables = list("ScoreEcoloACP"=quantile(climatRegr_r$ScoreEcoloACP, na.rm=T, c(.1, .9)),
+                                          "ScoreInternational_pro4_disc"=quantile(climatRegr_r$ScoreInternational_pro4_disc, na.rm=T, c(.1, .9))))
+pred2 %>% as_tibble() %>%
     mutate(score=factor(ScoreEcoloACP, levels=sort(unique(ScoreEcoloACP)),
                         labels=c("Très peu écologiste (1er décile)", "Très écologiste (9e décile)")) %>%
                fct_rev()) %>%
@@ -627,6 +627,29 @@ mydf %>% as_tibble() %>%
     scale_y_continuous(breaks=c(0, 2500, 5000, 7500, 10000, 12500), minor_breaks=NULL) +
     scale_x_continuous(minor_breaks=NULL) +
     theme_light()
+
+pred3 <- avg_predictions(reg3, newdata=reg3$frame, re.form=NA,
+                         variables = list("ScoreEcoloACP"=quantile(climatRegr_r$ScoreEcoloACP, na.rm=T, c(.1, .9)),
+                                          "ageacad_disc"=quantile(climatRegr_r$ageacad_disc, na.rm=T, c(.1, .9))))
+pred3 %>% as_tibble() %>%
+    mutate(score=factor(ScoreEcoloACP, levels=sort(unique(ScoreEcoloACP)),
+                        labels=c("Très peu écologiste (1er décile)", "Très écologiste (9e décile)")) %>%
+               fct_rev()) %>%
+    ggplot(aes(x = ageacad_disc, y = estimate, colour = score, shape = score,
+               ymin=conf.low, ymax=conf.high)) +
+    geom_line() +
+    # geom_pointrange() +
+    geom_errorbar(width=0.03, show.legend=FALSE) +
+    geom_point(size=2) +
+    coord_cartesian(ylim=c(0, NA)) +
+    labs(x="Âge académique de la discipline", y="Distance parcourue en avion en 2019 (en km)",
+         color="Score écologique individuel",
+         shape="Score écologique individuel") +
+    scale_color_manual(values=c("#31a354",  "#f03b20")) +
+    scale_y_continuous(breaks=c(0, 2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000), minor_breaks=NULL) +
+    scale_x_continuous(minor_breaks=NULL) +
+    theme_light()
+
 
 # Version qui met les autres variables à leur moyenne
 # vcov=TRUE pour avoir les intervalles de confiance
