@@ -10,6 +10,7 @@ source("recodages.R", encoding = "UTF-8")
 knitr::opts_chunk$set(echo = TRUE)
 
 library(glmmTMB)
+library(parameters)
 library(tidyverse)
 library(gtsummary)
 
@@ -390,7 +391,7 @@ reg0 <- glmmTMB(volsdist_tot_imp ~
 
                     rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum + ScoreEcoloACP + avionpersonum + revenuAdulte_log + sexenum | unite.labintel, 2) +
                     rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum + ScoreEcoloACP + avionpersonum + revenuAdulte_log + sexenum | discipline_detaillee, 1),
-                control=glmmTMBControl(profile=T),
+                control=glmmTMBControl(profile=TRUE),
                 family="tweedie",
                 data=climatRegr_r)
 
@@ -409,23 +410,141 @@ reg1 <- glmmTMB(volsdist_tot_imp ~
                     sexenum + sexenum_labo + sexenum_disc +
 
                     rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum + ScoreEcoloACP + avionpersonum + revenuAdulte_log + sexenum | unite.labintel, 2) +
-                    rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum + ScoreEcoloACP + avionpersonum + revenuAdulte_log + sexenum | discipline_detaillee, 2),
+                    rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum + ScoreEcoloACP + avionpersonum + revenuAdulte_log + sexenum | discipline_detaillee, 1),
+                control=glmmTMBControl(profile=TRUE),
+                family="tweedie",
+                data=climatRegr_r)
+
+reg2 <- update(reg1, ~ . +
+                   ScoreEcoloACP*ScoreInternational_pro4 + ScoreEcoloACP*ScoreInternational_pro4_labo + ScoreEcoloACP*ScoreInternational_pro4_disc)
+
+reg3 <- update(reg1, ~ . +
+                   ScoreEcoloACP*ageacad + ScoreEcoloACP*ageacad_labo + ScoreEcoloACP*ageacad_disc)
+
+reg4 <- glmmTMB(volsdist_tot_imp ~
+                    sitpro_reduite2 +
+                    rangAnum_labo + rangAnum_disc + rangBnum_labo + rangBnum_disc +
+                    nbpublis2_log_divcoauthal + nbpublis2_log_divcoauthal_labo + nbpublis2_log_divcoauthal_disc +
+                    ScoreInternational_pro4 + ScoreInternational_pro4_labo + ScoreInternational_pro4_disc +
+                    mbresp_aumoins1projet + mbresp_aumoins1projet_labo + mbresp_aumoins1projet_disc +
+                    materiel.experimentalnum + materiel.experimentalnum_labo + materiel.experimentalnum_disc +
+                    ageacad + ageacad_labo + ageacad_disc +
+                    carrierenum + carrierenum_labo + carrierenum_disc +
+                    ScoreEcoloACP + ScoreEcoloACP_labo + ScoreEcoloACP_disc +
+                    avionpersonum + avionpersonum_labo + avionpersonum_disc +
+                    revenuAdulte_log + revenuAdulte_log_labo + revenuAdulte_log_disc +
+                    sexenum + sexenum_labo + sexenum_disc +
+                    enfantsage_rec*sexenum +
+
+                    rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum + ScoreEcoloACP + avionpersonum + revenuAdulte_log + sexenum + enfantsage_rec | unite.labintel, 2) +
+                    rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum + ScoreEcoloACP + avionpersonum + revenuAdulte_log + sexenum + enfantsage_rec | discipline_detaillee, 1),
+                control=glmmTMBControl(profile=TRUE),
+                family="tweedie",
+                data=climatRegr_r)
+
+reg5 <- glmmTMB(volsdist_tot_imp ~
+                    sitpro_reduite2 +
+                    rangAnum_labo + rangAnum_disc + rangBnum_labo + rangBnum_disc +
+                    nbpublis2_log_divcoauthal + nbpublis2_log_divcoauthal_labo + nbpublis2_log_divcoauthal_disc +
+                    ScoreInternational_pro4 + ScoreInternational_pro4_labo + ScoreInternational_pro4_disc +
+                    mbresp_aumoins1projet + mbresp_aumoins1projet_labo + mbresp_aumoins1projet_disc +
+                    materiel.experimentalnum + materiel.experimentalnum_labo + materiel.experimentalnum_disc +
+                    ageacad + ageacad_labo + ageacad_disc +
+                    carrierenum + carrierenum_labo + carrierenum_disc +
+                    ScoreEcoloACP + ScoreEcoloACP_labo + ScoreEcoloACP_disc +
+                    avionpersonum + avionpersonum_labo + avionpersonum_disc +
+                    revenuAdulte_log + revenuAdulte_log_labo + revenuAdulte_log_disc +
+                    sexenum + sexenum_labo + sexenum_disc +
+                    res.aeroport.bisquare + res.aeroport.bisquare_labo + res.aeroport.bisquare_disc +
+
+                    rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum + ScoreEcoloACP + avionpersonum + revenuAdulte_log + sexenum + res.aeroport.bisquare | unite.labintel, 2) +
+                    rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum + ScoreEcoloACP + avionpersonum + revenuAdulte_log + sexenum + res.aeroport.bisquare | discipline_detaillee, 1),
                 control=glmmTMBControl(profile=TRUE),
                 family="tweedie",
                 data=climatRegr_r)
 
 
-reg2 <- update(reg1, ~ . +
-                   enfantsage_rec*sexenum +
-                   ScoreEcoloACP*ScoreInternational_pro4 + ScoreEcoloACP*ScoreInternational_pro4_labo + ScoreEcoloACP*ScoreInternational_pro4_disc)
+niter <- 5 # À MODIFIER pour l'estimation finale
 
-reg3 <- update(reg2, ~ . - sexenum_disc + sexenum_jeunes_disc + sexenum_vieux_disc)
-anova(reg2, reg3, test="LRT")
+library(parallel)
+cl <- makeCluster(5)
+invisible(clusterEvalQ(cl, library("lme4")))
+invisible(clusterEvalQ(cl, library("glmmTMB")))
+invisible(clusterEvalQ(cl, flexiblas::flexiblas_set_num_threads(1)))
 
-tbls <- lapply(list(reg0, reg1, reg2),
-               function(m) tbl_regression(m, exponentiate=TRUE, add_estimate_to_reference_rows=TRUE, tidy_fun=broom.mixed::tidy) %>% add_glance_table())
-tbl_merge(tbls, paste0("M", 0:(length(tbls)-1))) %>%
-      modify_table_body(~ .x %>% arrange(row_type == "glance_statistic", endsWith(variable, "sd__(Intercept)")))
+pars <- reg0$obj$env$parList(reg0$fit$par, reg0$fit$parfull)
+reg <- update(reg0, data=reg0$frame,
+              start=list(beta=pars$beta, betadisp=pars$betadisp, theta=pars$theta, psi=pars$psi),
+              control=glmmTMBControl(profile=FALSE),
+              # Keep Tweedie power fixed as it is well estimated and it helps convergence
+              map=list(psi=factor(NA)))
+clusterExport(cl, c("reg0", "reg", "pars"))
+reg0.boot <- bootstrap_model(reg, parallel="snow", cluster=cl, iterations=niter)
+
+pars <- reg1$obj$env$parList(reg1$fit$par, reg1$fit$parfull)
+reg <- update(reg1, data=reg1$frame,
+              start=list(beta=pars$beta, betadisp=pars$betadisp, theta=pars$theta, psi=pars$psi),
+              control=glmmTMBControl(profile=FALSE),
+              # Keep Tweedie power fixed as it is well estimated and it helps convergence
+              map=list(psi=factor(NA)))
+clusterExport(cl, c("reg1", "reg", "pars"))
+reg1.boot <- bootstrap_model(reg, parallel="snow", cluster=cl, iterations=niter)
+
+pars <- reg2$obj$env$parList(reg2$fit$par, reg2$fit$parfull)
+reg <- update(reg2, data=reg2$frame,
+              start=list(beta=pars$beta, betadisp=pars$betadisp, theta=pars$theta, psi=pars$psi),
+              control=glmmTMBControl(profile=FALSE),
+              # Keep Tweedie power fixed as it is well estimated and it helps convergence
+              map=list(psi=factor(NA)))
+clusterExport(cl, c("reg2", "reg", "pars"))
+reg2.boot <- bootstrap_model(reg, parallel="snow", cluster=cl, iterations=niter)
+
+pars <- reg3$obj$env$parList(reg3$fit$par, reg3$fit$parfull)
+reg <- update(reg3, data=reg3$frame,
+              start=list(beta=pars$beta, betadisp=pars$betadisp, theta=pars$theta, psi=pars$psi),
+              control=glmmTMBControl(profile=FALSE),
+              # Keep Tweedie power fixed as it is well estimated and it helps convergence
+              map=list(psi=factor(NA)))
+clusterExport(cl, c("reg3", "reg", "pars"))
+reg3.boot <- bootstrap_model(reg, parallel="snow", cluster=cl, iterations=niter)
+
+pars <- reg4$obj$env$parList(reg4$fit$par, reg4$fit$parfull)
+reg <- update(reg4, data=reg4$frame,
+              start=list(beta=pars$beta, betadisp=pars$betadisp, theta=pars$theta, psi=pars$psi),
+              control=glmmTMBControl(profile=FALSE),
+              # Keep Tweedie power fixed as it is well estimated and it helps convergence
+              map=list(psi=factor(NA)))
+clusterExport(cl, c("reg4", "reg", "pars"))
+reg4.boot <- bootstrap_model(reg, parallel="snow", cluster=cl, iterations=niter)
+
+pars <- reg5$obj$env$parList(reg5$fit$par, reg5$fit$parfull)
+reg <- update(reg5, data=reg5$frame,
+              start=list(beta=pars$beta, betadisp=pars$betadisp, theta=pars$theta, psi=pars$psi),
+              control=glmmTMBControl(profile=FALSE),
+              # Keep Tweedie power fixed as it is well estimated and it helps convergence
+              map=list(psi=factor(NA)))
+clusterExport(cl, c("reg5", "reg", "pars"))
+reg5.boot <- bootstrap_model(reg, parallel="snow", cluster=cl, iterations=niter)
+rm(reg)
+
+compare_models(reg1, reg2, reg3, reg4, reg5, reg0,
+               exponentiate=TRUE, include_reference=TRUE, select="{estimate}|({ci})|{p}") %>%
+    arrange(match(Parameter, gsub(":", " × ", gsub("_|\\.", " ", unique(c(names(fixef(reg1)$cond), names(fixef(reg2)$cond), names(fixef(reg2)$cond), names(fixef(reg3)$cond), names(fixef(reg4)$cond), names(fixef(reg5)$cond))))))) %>%
+    display(format="tt")
+
+#  exponentiate=TRUE et include_reference=TRUE ne marchent pas pour l'instant avec le bootstrap
+# https://github.com/easystats/parameters/issues/1382
+compare_models(model_parameters(reg1.boot), model_parameters(reg2.boot),
+               model_parameters(reg3.boot), model_parameters(reg4.boot),
+               model_parameters(reg5.boot), model_parameters(reg0.boot),
+               exponentiate=TRUE, include_reference=TRUE, select="{estimate}|({ci})|{p}") %>%
+    arrange(match(Parameter, unique(c(names(fixef(reg1)$cond), names(fixef(reg2)$cond), names(fixef(reg2)$cond), names(fixef(reg3)$cond), names(fixef(reg4)$cond), names(fixef(reg5)$cond))))) %>%
+    display(format="tt")
+
+# tbls <- lapply(list(reg0, reg1, reg2),
+#                function(m) tbl_regression(m, exponentiate=TRUE, add_estimate_to_reference_rows=TRUE, tidy_fun=broom.mixed::tidy) %>% add_glance_table())
+# tbl_merge(tbls, paste0("M", 0:(length(tbls)-1))) %>%
+#       modify_table_body(~ .x %>% arrange(row_type == "glance_statistic", endsWith(variable, "sd__(Intercept)")))
 
 # Calcul de l'ICC
 performance::icc(glmmTMB(volsdist_tot_imp ~ rnorm(length(volsdist_tot_imp)) +
