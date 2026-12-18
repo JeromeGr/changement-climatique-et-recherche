@@ -373,17 +373,24 @@ climatRegr_r[names(sd_disc)] <- sweep(climatRegr_r[names(sd_disc)], 2, sd_disc, 
 # Régressions
 
 ```{r}
+# Modèle ne conservant que les effets labos/disciplines significatifs du modèle 1
 reg0 <- glmmTMB(volsdist_tot_imp ~
                     sitpro_reduite2 +
-                    rangAnum_labo + rangAnum_disc + rangBnum_labo + rangBnum_disc +
-                    nbpublis2_log_divcoauthal + nbpublis2_log_divcoauthal_labo + nbpublis2_log_divcoauthal_disc +
-                    ScoreInternational_pro4 + ScoreInternational_pro4_labo + ScoreInternational_pro4_disc +
-                    mbresp_aumoins1projet + mbresp_aumoins1projet_labo + mbresp_aumoins1projet_disc +
-                    materiel.experimentalnum + materiel.experimentalnum_labo + materiel.experimentalnum_disc +
-                    ageacad + ageacad_labo + ageacad_disc +
+                    rangAnum_disc +
+                    nbpublis2_log_divcoauthal +
+                    ScoreInternational_pro4 +
+                    mbresp_aumoins1projet +
+                    materiel.experimentalnum + materiel.experimentalnum_disc +
+                    ageacad + ageacad_disc +
                     carrierenum + carrierenum_labo + carrierenum_disc +
-                    rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum | unite.labintel, 3) +
-                    rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum | discipline_detaillee, 2),
+                    ScoreEcoloACP +
+                    avionpersonum + avionpersonum_labo +
+                    revenuAdulte_log +
+                    sexenum + sexenum_disc +
+
+                    rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum + ScoreEcoloACP + avionpersonum + revenuAdulte_log + sexenum | unite.labintel, 2) +
+                    rr(1 + sitpro_reduite2 + nbpublis2_log_divcoauthal + ScoreInternational_pro4 + mbresp_aumoins1projet + materiel.experimentalnum + ageacad + carrierenum + ScoreEcoloACP + avionpersonum + revenuAdulte_log + sexenum | discipline_detaillee, 1),
+                control=glmmTMBControl(profile=T),
                 family="tweedie",
                 data=climatRegr_r)
 
