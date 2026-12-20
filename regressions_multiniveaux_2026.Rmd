@@ -400,6 +400,12 @@ climatRegr_r[names(sd_disc)] <- sweep(climatRegr_r[names(sd_disc)], 2, sd_disc, 
 # # Standardiser les variables individuelles centrées pour que leur écart-type soit égal à 1
 # climatRegr_r[c(paste0(vars, "_c"), paste0(vars, "_clabo"), paste0(vars, "_clabodisc"), paste0(vars, "_cdisc"))] <-
 #     scale(climatRegr_r[c(paste0(vars, "_c"), paste0(vars, "_clabo"), paste0(vars, "_clabodisc"), paste0(vars, "_cdisc"))])
+
+# Restriction aux individus sans valeurs manquantes sur les variables des régressions
+climatRegr_r <- drop_na(climatRegr_r, volsdist_tot_imp, unite.labintel, discipline_detaillee,
+                        sitpro_reduite2, nbpublis2_log_divcoauthal, ScoreInternational_pro4,
+                        mbresp_aumoins1projet, materiel.experimentalnum, ageacad, carrierenum,
+                        ScoreEcoloACP, avionpersonum, revenuAdulte_log, sexenum, enfantsage_rec)
 ```
 
 
